@@ -580,8 +580,13 @@
                 return window.opener;
             }
 
-            if (window.parent && window.name != window.parent.name) {
-                return window.parent;
+            try {
+                if (window.parent && window.name != window.parent.name) {
+                    return window.parent;
+                }
+            } catch (error) {
+                // A cross-origin frame cannot use its parent's SkeekS window.
+                return null;
             }
 
             return null;
